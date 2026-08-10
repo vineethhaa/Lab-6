@@ -1,174 +1,199 @@
 package pac1;
 
+import java.time.Duration;
+import java.util.List;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class Lab6 {
+public class lab6 {
 
 public static void main(String[] args) {
 
     WebDriver driver = new ChromeDriver();
 
+    driver.get("https://tutorialsninja.com/demo/");
     driver.manage().window().maximize();
 
-    driver.get("https://tutorialsninja.com/demo/");
-
-    driver.findElement(By.linkText("My Account")).click();
+    driver.findElement(By.xpath("//span[text()='My Account']")).click();
 
     driver.findElement(By.linkText("Login")).click();
 
-    WebElement email =
+    WebElement emailinput =
             driver.findElement(By.id("input-email"));
 
-    email.sendKeys("tb9395008@gmail.com");
+    emailinput.sendKeys("tb9395008@gmail.com");
 
-    WebElement password =
+    WebElement passwordinput =
             driver.findElement(By.id("input-password"));
 
-    password.sendKeys("Password123");
+    passwordinput.sendKeys("Password123");
 
     driver.findElement(By.xpath("//input[@value='Login']")).click();
 
+    WebDriverWait wait =
+            new WebDriverWait(driver, Duration.ofSeconds(10));
+
     WebElement accountHeading =
-            driver.findElement(By.xpath("//h2[text()='My Account']"));
+            wait.until(ExpectedConditions.visibilityOfElementLocated(
+                    By.xpath("//h2[text()='My Account']")));
 
     if (accountHeading.isDisplayed()) {
-        System.out.println("PASS : Login Successful");
+        System.out.println("PASS: Login successful");
     } else {
-        System.out.println("FAIL : Login Failed");
+        System.out.println("FAIL: Login failed");
     }
 
-    driver.findElement(By.linkText("Components")).click();
+    WebElement components =
+            wait.until(ExpectedConditions.elementToBeClickable(
+                    By.xpath("//a[text()='Components']")));
 
-    driver.findElement(By.linkText("Monitors")).click();
+    components.click();
 
-    WebElement showDropdown =
+    driver.findElement(By.linkText("Monitors (2)")).click();
+
+    WebElement showDropdownelement =
             driver.findElement(By.id("input-limit"));
 
-    Select showSelect =
-            new Select(showDropdown);
+    Select showDropdown =
+            new Select(showDropdownelement);
 
-    showSelect.selectByVisibleText("25");
+    showDropdown.selectByVisibleText("25");
 
-    WebElement firstAddToCart =
-            driver.findElement(
-                    By.xpath("(//button[contains(@onclick,'cart.add')])[1]"));
+    List<WebElement> addToCarts =
+            driver.findElements(
+                    By.xpath("//span[text()='Add to Cart']"));
 
-    firstAddToCart.click();
+    addToCarts.get(0).click();
 
     driver.findElement(By.linkText("Apple Cinema 30\"")).click();
 
-    driver.findElement(By.linkText("Specification")).click();
+    WebElement specificationTab =
+            wait.until(ExpectedConditions.elementToBeClickable(
+                    By.xpath("//a[contains(text(),'Specification')]")));
 
-    WebElement specification =
+    specificationTab.click();
+
+    WebElement spectable =
             driver.findElement(By.id("tab-specification"));
 
-    if (specification.isDisplayed()) {
-        System.out.println("PASS : Specification Details Displayed");
+    if (spectable.isDisplayed()) {
+        System.out.println("PASS: Specification table displayed");
     } else {
-        System.out.println("FAIL : Specification Details Not Displayed");
+        System.out.println("FAIL: Specification table NOT displayed");
     }
 
     driver.findElement(
-            By.xpath("//button[contains(@onclick,'wishlist.add')]"))
+            By.xpath("//button[@data-original-title='Add to Wish List']"))
             .click();
 
-    WebElement wishlistMessage =
-            driver.findElement(By.cssSelector(".alert-success"));
+    WebElement wishlistsuccess =
+            wait.until(ExpectedConditions.visibilityOfElementLocated(
+                    By.xpath("//div[contains(@class,'alert-success')]")));
 
-    String actualWishlistMessage =
-            wishlistMessage.getText();
+    String Actualmessage =
+            wishlistsuccess.getText();
 
-    if (actualWishlistMessage.contains("Apple Cinema 30")) {
-        System.out.println(
-                "PASS : Apple Cinema 30 Added To Wishlist");
+    if (Actualmessage.contains(
+            "Success: You have added Apple Cinema 30\" to your wish list!")) {
+
+        System.out.println("PASS: Wishlist success message verified");
+
     } else {
-        System.out.println(
-                "FAIL : Wishlist Message Not Verified");
+
+        System.out.println("FAIL: Text mismatch");
     }
 
-    WebElement searchBox =
+    WebElement SearchInput =
             driver.findElement(By.name("search"));
 
-    searchBox.clear();
+    SearchInput.clear();
 
-    searchBox.sendKeys("Mobile");
+    SearchInput.sendKeys("Mobile");
 
     driver.findElement(
-            By.xpath("//button[contains(@class,'btn-default')]"))
+            By.xpath("//span[@class='input-group-btn']"))
             .click();
 
-    WebElement descriptionCheckbox =
-            driver.findElement(By.id("description"));
+    WebElement descriptioncheckbox =
+            wait.until(ExpectedConditions.elementToBeClickable(
+                    By.id("description")));
 
-    if (!descriptionCheckbox.isSelected()) {
-        descriptionCheckbox.click();
+    if (!descriptioncheckbox.isSelected()) {
+        descriptioncheckbox.click();
     }
 
-    driver.findElement(
-            By.xpath("//button[contains(@class,'btn-default')]"))
-            .click();
+    driver.findElement(By.id("button-search")).click();
 
     driver.findElement(By.linkText("HTC Touch HD")).click();
 
-    WebElement quantity =
+    WebElement qtyinput =
             driver.findElement(By.id("input-quantity"));
 
-    quantity.clear();
+    qtyinput.clear();
 
-    quantity.sendKeys("3");
+    qtyinput.sendKeys("3");
 
     driver.findElement(By.id("button-cart")).click();
 
-    WebElement cartMessage =
-            driver.findElement(By.cssSelector(".alert-success"));
+    WebElement cartsuccess =
+            wait.until(ExpectedConditions.visibilityOfElementLocated(
+                    By.xpath("//div[contains(@class,'alert-success')]")));
 
-    String actualCartMessage =
-            cartMessage.getText();
+    String cartmessage =
+            cartsuccess.getText();
 
-    if (actualCartMessage.contains("HTC Touch HD")) {
-        System.out.println(
-                "PASS : HTC Touch HD Added To Shopping Cart");
+    if (cartmessage.contains(
+            "Success: You have added HTC Touch HD to your shopping cart!")) {
+
+        System.out.println("PASS: CART success message verified");
+
     } else {
-        System.out.println(
-                "FAIL : HTC Touch HD Cart Message Not Verified");
+
+        System.out.println("FAIL: Text mismatch");
     }
 
-    driver.findElement(By.linkText("View Cart")).click();
+    WebElement viewcart =
+            wait.until(ExpectedConditions.elementToBeClickable(
+                    By.xpath("//span[@id='cart-total']")));
 
-    WebElement cartProduct =
+    viewcart.click();
+
+    WebElement cartItem =
             driver.findElement(By.linkText("HTC Touch HD"));
 
-    if (cartProduct.isDisplayed()) {
-        System.out.println(
-                "PASS : HTC Touch HD Present In Cart");
+    String namecheck =
+            cartItem.getText();
+
+    if (namecheck.contains("HTC Touch HD")) {
+        System.out.println("PASS: Mobile Name verified");
     } else {
-        System.out.println(
-                "FAIL : HTC Touch HD Not Present In Cart");
+        System.out.println("FAIL: Text mismatch");
     }
 
     driver.findElement(By.linkText("Checkout")).click();
 
-    driver.findElement(By.linkText("My Account")).click();
+    driver.findElement(
+            By.xpath("//a[@title='My Account']")).click();
 
     driver.findElement(By.linkText("Logout")).click();
 
-    WebElement logoutHeading =
+    WebElement logouttext =
             driver.findElement(
                     By.xpath("//h1[text()='Account Logout']"));
 
-    String actualLogoutHeading =
-            logoutHeading.getText();
+    String logoutmessage =
+            logouttext.getText();
 
-    if (actualLogoutHeading.equals("Account Logout")) {
-        System.out.println(
-                "PASS : Account Logout Verified");
+    if (logoutmessage.contains("Account Logout")) {
+        System.out.println("PASS: Account Logout heading verified");
     } else {
-        System.out.println(
-                "FAIL : Account Logout Verification Failed");
+        System.out.println("FAIL: Text mismatch");
     }
 
     driver.findElement(By.linkText("Continue")).click();
